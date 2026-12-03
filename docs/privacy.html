@@ -40,14 +40,14 @@
 <body>
 <div class="container">
   <h1>Privacy Policy</h1>
-  <p class="date">CLI Pulse &mdash; Last Updated: November 26, 2026</p>
+  <p class="date">CLI Pulse &mdash; Last Updated: December 4, 2026</p>
 
   <div class="lede">
     CLI Pulse is a developer tool for monitoring usage, quotas, and cost across AI coding providers (Claude, Codex, Gemini, OpenRouter, and others). Our privacy goal is straightforward: <strong>your provider API keys never reach our servers</strong> (CLI Pulse sends each one only to the provider it belongs to). Apart from what signing in needs, crash reports, the anonymous install statistics, a few diagnostic readings about each Mac, the record your Android phone adds to your account each time you sign in on it (with that phone's notification token if it was sent), the network details every request carries, a subscription's receipt sent to us for checking, and what sessions you run through the optional Companion CLI print (all described below), everything else CLI Pulse uploads is there to run the features you use across your devices (showing your usage and alerts, keeping your settings in step, carrying the requests you send to a Mac) or to send alerts where you asked. We also count some of what is linked to your account, in our own database, to understand how the apps are used (see <em>Analytics we do ourselves</em> under <em>Security practices</em>), and this page lists all of it, including the parts that are not numbers.
     <br><br>
     This page is the single source of truth for what we collect. If you find anything in the apps, their App Store or Google Play listings, or the GitHub README that contradicts this page, <strong>this page wins</strong> — please <a href="https://github.com/cli-pulse/cli-pulse/issues">open an issue</a>.
     <br><br>
-    It describes CLI Pulse 1.63.
+    It describes CLI Pulse 1.64.
   </div>
 
   <h2>What this covers</h2>
@@ -78,16 +78,16 @@
   <li><strong>The iPhone app</strong> (with its widgets) and <strong>the Apple Watch app</strong>. They show
   what your Macs synced. They read nothing from AI tools on the phone or watch.</li>
   <li><strong>The Android app</strong> (from Google Play). This page describes Android version
-  1.63.0; earlier Android versions, such as 1.62.0 and 1.37.0, differ and are not
-  described here, except where noted, such as their Sign Out, which also signs
-  your other devices out (see <em>Your controls</em>). It shows what your Macs synced to
-  your account and reads nothing from AI tools on the phone. This release has
-  no place to enter a provider API key, so it contacts no AI provider. While
-  you are signed out it sends our server only what signing in needs (and, right
-  after you sign out, the requests that end that sign-in on our server), and
-  in "Try Demo" (which shows built-in sample data) it sends our server
-  nothing; in both cases Sentry still receives a record of each
-  app session and any crash report, and Google's Firebase and Google Play are
+  1.64.0; earlier Android versions, such as 1.63.0, 1.62.0 and 1.37.0, differ and
+  are not described here, except where noted, such as the Sign Out of 1.62.0 and
+  earlier, which also signs your other devices out (see <em>Your controls</em>). It
+  shows what your Macs synced to your account and reads nothing from AI tools on
+  the phone. This release has no place to enter a provider API key, so it
+  contacts no AI provider. While you are signed out it sends our server only
+  what signing in needs (and, right after you sign out, the requests that end
+  that sign-in on our server), and in "Try Demo" (which shows built-in sample
+  data) it sends our server nothing; in both cases Sentry still receives a
+  record of each app session and any crash report, and Google's Firebase is
   contacted as described under <em>When uploads happen</em>. Earlier versions of this
   document mentioned the Android app only for its crash reports.</li>
   </ul>
@@ -249,13 +249,13 @@
   <td>Keeps you signed in</td>
   </tr>
   <tr>
-  <td><strong>What else the Android app keeps on the phone</strong>: your account's ID, name and email; the ID of the phone's record in your account; whether Try Demo is on; while a GitHub sign-in or account link you started in the browser is unfinished, a one-time code for finishing it; a random ID the app gives each sign-in on the phone, and when the phone received its current sign-in token; as last fetched from your account, the Overview's totals for today (tokens, estimated cost, and how many sessions, devices and open alerts) and up to 30 days of daily usage (per day, provider and model: token counts and cost); and files you export from the Overview (CSV and PDF of what the Overview has loaded; in this release, for a signed-in account, that is the totals and daily usage per provider and model)</td>
-  <td>The totals and daily usage in the app's own database (<code>cli_pulse_cache</code>), which the app does not encrypt; exported files in the app's cache folder; everything else in the app's encrypted preferences (<code>cli_pulse_secure_prefs</code>). Sign Out deletes all of it except exported files before it contacts our server, without waiting for the network (only a count of sign-in attempts, a note that the one-time clean-up below has run and, if it ever ran, a note that the recovery below ran stay; if the phone fails to delete part of the totals and daily usage, the app keeps a note of that and tries again, also after a restart, until they are gone), and Delete Account does the same once our server has deleted the account. Exit Demo Mode deletes what the encrypted preferences hold, keeping the same notes as Sign Out. The same deletion happens, and the app returns to the sign-in screen (saying your session expired, if the app is open at the time), when our server definitively refuses the saved sign-in: when it answers that the sign-in or your account no longer exists, refuses to renew the sign-in, or answers that the sign-in has expired while the phone holds no token to renew it with. That happens, for example, after the account is deleted from another device, or after a sign-out on a device running an older version (see <em>Your controls</em>); the app finds out when it starts, while it is open, or in its background sync, whichever asks our server first. Any other answer (no connection, a server error, or a refusal our server does not explain that way) keeps you signed in and deletes nothing. The saved sign-in lasts an hour, and the app renews it before any request that needs it, its check at start-up included, so coming back to the app after some time away does not sign you out. If the app is closed before such a deletion has finished, it finishes the next time the app starts. The first time this release starts with no one signed in and Try Demo off, it also deletes totals and daily usage that an earlier version left on the phone. If, when it starts, the app cannot open its encrypted preferences, waits a moment and tries again, and the second attempt shows they can no longer be decrypted with their key (for example after they were copied to another phone without it), it deletes them, so the app starts signed out (from the next launch, if that one still fails); it then deletes the saved totals and daily usage too, finishing that on a later start if the app is closed first. Any other failure to open them deletes nothing, and the key itself is never deleted. A sign-in code you abandon stays until you start another, sign in, start Try Demo or sign out (it is no longer used after 10 minutes). Exported files stay until Android clears the app's cache or you uninstall the app (each of the four kinds of CSV export replaces the previous file of its kind; PDF reports are named by date, so one stays for each day you export one). Uninstalling the app deletes all of it</td>
+  <td><strong>What else the Android app keeps on the phone</strong>: your account's ID, name and email; the ID of the phone's record in your account; whether Try Demo is on; while a GitHub sign-in or account link you started in the browser is unfinished, a one-time code for finishing it; a random ID the app gives each sign-in on the phone, and when the phone received its current sign-in token; as last fetched from your account, the Overview's totals for today (tokens, estimated cost, and how many sessions, devices and open alerts) and up to 30 days of daily usage (per day, provider and model: token counts and cost); and files you export from the Overview (a CSV of your account's AI CLI sessions, providers, alerts or 30 days of daily usage per provider and model, or a PDF report of its totals, providers, top sessions, daily cost and cost forecast; the app fetches these from your account when you export, and in Try Demo uses the sample data)</td>
+  <td>The totals and daily usage in the app's own database (<code>cli_pulse_cache</code>), which the app does not encrypt; exported files in the app's cache folder; everything else in the app's encrypted preferences (<code>cli_pulse_secure_prefs</code>). Sign Out deletes all of it, exported files included, before it contacts our server, without waiting for the network (only a count of sign-in attempts, a note that the one-time clean-up below has run and, if it ever ran, a note that the recovery below ran stay; if the phone fails to delete part of the totals and daily usage or of the exported files, the app keeps a note of that and tries again, also after a restart, until they are gone), and Delete Account does the same once our server has deleted the account. Exit Demo Mode deletes what the encrypted preferences hold and the exported files, keeping the same notes as Sign Out. The same deletion happens, and the app returns to the sign-in screen (saying your session expired, if the app is open at the time), when our server definitively refuses the saved sign-in: when it answers that the sign-in or your account no longer exists, refuses to renew the sign-in, or answers that the sign-in has expired while the phone holds no token to renew it with. That happens, for example, after the account is deleted from another device, or after a sign-out on a device running an older version (see <em>Your controls</em>); the app finds out when it starts, while it is open, or in its background sync, whichever asks our server first. Any other answer (no connection, a server error, or a refusal our server does not explain that way) keeps you signed in and deletes nothing. The saved sign-in lasts an hour, and the app renews it before any request that needs it, its check at start-up included, so coming back to the app after some time away does not sign you out. If the app is closed before such a deletion has finished, it finishes the next time the app starts. The first time 1.63.0 or a later version starts with no one signed in and Try Demo off, it also deletes totals and daily usage that an earlier version left on the phone, and, if that first version is 1.64.0 or later, exported files too (on a phone that already ran 1.63.0 this clean-up has run and does not run again). If, when it starts, the app cannot open its encrypted preferences, waits a moment and tries again, and the second attempt shows they can no longer be decrypted with their key (for example after they were copied to another phone without it), it deletes them, so the app starts signed out (from the next launch, if that one still fails); it then deletes the saved totals and daily usage and the exported files too, finishing that on a later start if the app is closed first. Any other failure to open them deletes nothing, and the key itself is never deleted. A sign-in code you abandon stays until you start another, sign in, start Try Demo or sign out (it is no longer used after 10 minutes). Apart from these deletions, exported files stay until Android clears the app's cache or you uninstall the app (each of the four kinds of CSV export replaces the previous file of its kind; PDF reports are named by date, so one stays for each day you export one); files exported with 1.63.0 or earlier are deleted at the first of these deletions after the update. Uninstalling the app deletes all of it</td>
   <td class="good">❌ No (the one-time code goes to Supabase Auth once, to finish that sign-in)</td>
   <td>Shows who is signed in, tells one sign-in on the phone from the next, finishes a browser sign-in, and lets you share an export. This release saves the totals and daily usage but never reads them back</td>
   </tr>
   <tr>
-  <td><strong>What the Android app's libraries keep on the phone</strong>: Google's Firebase keeps a random ID for this install of the app, a sign-in token of its own, the notification token, and a record of the days it was used, which it sends to Google with its requests; Google's log uploader may keep events it has not yet sent to Google (Google Play's billing library can add some once you open Settings › Subscription); Sentry keeps its own random installation ID, a running copy of its latest breadcrumbs and device details, and any crash reports not yet sent; Android keeps the background sync's schedule</td>
+  <td><strong>What the Android app's libraries keep on the phone</strong>: Google's Firebase keeps a random ID for this install of the app, a sign-in token of its own, the notification token, and a record of the days it was used, which it sends to Google with its requests; Google's log uploader may keep events it has not yet sent to Google (in 1.63.0 and earlier, Google Play's billing library could add some once you opened Settings › Subscription); Sentry keeps its own random installation ID, a running copy of its latest breadcrumbs and device details, and any crash reports not yet sent; Android keeps the background sync's schedule</td>
   <td>The app's private storage</td>
   <td class="good">❌ Not to our server, except the notification token (see its row)</td>
   <td>Firebase, Google's log uploader and Sentry use them as described under <em>Security practices</em> and <em>Third-party sub-processors</em>. Neither Sign Out nor Delete Account deletes them; uninstalling the app does</td>
@@ -291,7 +291,7 @@
   <td>Shown on the Codex card</td>
   </tr>
   <tr>
-  <td><strong>Your subscription</strong>, if you buy one in the App Store or Google Play reports one for your Google account: the plan, that it is active, when the current period ends, which store, the App Store's product and transaction IDs or Google Play's order ID (or, if Google gives none, the start of the purchase token), and when it was last checked. To check it, the app sends our server the App Store's signed transaction and product ID, or Google Play's purchase token, product ID and the app's package name</td>
+  <td><strong>Your subscription</strong>, if you buy one in the App Store, or (Android 1.63.0 and earlier only) Google Play reports one for your Google account: the plan, that it is active, when the current period ends, which store, the App Store's product and transaction IDs or Google Play's order ID (or, if Google gives none, the start of the purchase token), and when it was last checked. To check it, the app sends our server the App Store's signed transaction and product ID, or (Android 1.63.0 and earlier; from 1.64.0 the Android app does not ask Google Play) Google Play's purchase token, product ID and the app's package name</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes, while signed in</td>
   <td>Keeps your plan with your account, so every device shows it; deleted with your account</td>
@@ -310,7 +310,7 @@
   </tr>
   <tr>
   <td><strong>Network details of every request to our server</strong>, from every app: your IP address, and the approximate location (city and country) that our hosting provider works out from it and records with the request; the label each request carries, which names the app, or the library or browser making the request, usually with version numbers (for the Mac, iPhone and Apple Watch apps, also the system's); and the address each request asks for, which can include your account's ID</td>
-  <td>Supabase's request and sign-in logs, kept for about 90 days; for each attempt to pair a Mac, our own database, until the cleanup after it is an hour old (at most about a day); and, with each sign-in, Supabase Auth's record of that session, which stays until you delete your account unless a sign-out removes it. Our server does not remove the record of an expired or abandoned session on its own. A sign-out removes it only if our server accepts the app's sign-out request (from 1.63 an app renews a sign-in that has expired, or is about to, before sending the request, or else, if our server refuses the request because of its sign-in, renews it then and sends the request once more; it renews at most once, waits at most 10 seconds for a renewal already under way, and then spends at most 20 seconds on the network. 1.62 and earlier send the request once, without renewing first). Signing out while offline, or with an expired sign-in that can no longer be renewed, leaves the record. From 1.63 a sign-out removes only that device's record; in 1.62 and earlier it removed the records of all your devices. So from 1.63 a Sign Out also does not remove the record of a session that a sign-in or link started but the app did not keep: one whose answer came after you had cancelled that sign-in, started another, chosen Try Demo or signed out, and, on iPhone, the session that linking a sign-in method (Settings › Linked Accounts) replaced. Such a record stays until you delete your account. The exception is a link on Android 1.63.0: as soon as the link answers, the app asks our server to remove the session the link replaced on the phone or, if the app could not keep the link's new session, that new session; only if that request fails does the record stay</td>
+  <td>Supabase's request and sign-in logs, kept for about 90 days; for each attempt to pair a Mac, our own database, until the cleanup after it is an hour old (at most about a day); and, with each sign-in, Supabase Auth's record of that session, which stays until you delete your account unless a sign-out removes it. Our server does not remove the record of an expired or abandoned session on its own. A sign-out removes it only if our server accepts the app's sign-out request (from 1.63 an app renews a sign-in that has expired, or is about to, before sending the request, or else, if our server refuses the request because of its sign-in, renews it then and sends the request once more; it renews at most once, waits at most 10 seconds for a renewal already under way, and then spends at most 20 seconds on the network. 1.62 and earlier send the request once, without renewing first). Signing out while offline, or with an expired sign-in that can no longer be renewed, leaves the record. From 1.63 a sign-out removes only that device's record; in 1.62 and earlier it removed the records of all your devices. So from 1.63 a Sign Out also does not remove the record of a session that a sign-in or link started but the app did not keep: one whose answer came after you had cancelled that sign-in, started another, chosen Try Demo or signed out, and, on iPhone 1.63, the session that linking a sign-in method (Settings › Linked Accounts) replaced. Such a record stays until you delete your account. The exception is a link on Android (from 1.63.0) and, from 1.64, on iPhone: as soon as the link answers, the app asks our server to remove the session the link replaced on the phone or, if the app could not keep the link's new session, that new session; when that request fails, the record stays. On iPhone, the app asks to remove the replaced session only when the link brought its own refresh token (different from the replaced session's) and the app can tell the two sessions apart (their sign-in tokens name different sessions); otherwise that session's record stays</td>
   <td class="sync">✅ Yes, with every request</td>
   <td>Running and protecting the service (pairing attempts are counted to limit their rate). Deleting your account does not remove log entries already written</td>
   </tr>
@@ -351,16 +351,16 @@
   so that "today" matches your calendar; our server uses it to answer and does
   not keep it. While the app is open, the screen you are on refreshes from our
   server every 30 to 60 seconds, and the Alerts tab asks our server, at most every
-  5 minutes, to work out budget alerts from your daily usage. Three things happen
+  5 minutes, to work out budget alerts from your daily usage. Two things happen
   whether or not you are signed in, in Try Demo too: Sentry receives a record of
-  each app session and any crash report (see <em>Crash reports</em>); Google's Firebase
-  registers the app with Google and gets it a notification token when the app
-  starts (Firebase's own default, which our code does not change); and opening
-  Settings › Subscription asks Google Play on the phone which CLI Pulse
-  subscriptions exist and whether you have one. None of these goes to our server,
-  except, while you are signed in, a notification token Firebase hands over or a
-  CLI Pulse subscription Google Play reports, as the table and <em>Third-party
-  sub-processors</em> describe.</p>
+  each app session and any crash report (see <em>Crash reports</em>), and Google's
+  Firebase registers the app with Google and gets it a notification token when
+  the app starts (Firebase's own default, which our code does not change).
+  Neither goes to our server, except, while you are signed in, a notification
+  token Firebase hands over, as the table and <em>Third-party sub-processors</em>
+  describe. (In 1.63.0 and earlier, opening Settings › Subscription also asked
+  Google Play on the phone which CLI Pulse subscriptions exist and whether you
+  have one.)</p>
   <h3 id="install-statistics">Anonymous install statistics</h3>
   <p>Since v1.44 you can use CLI Pulse without an account. That means we cannot tell
   whether the app works for the people using it that way — whether it found their
@@ -442,11 +442,10 @@
   account holds and sends back the changes you make in it: settings, alert
   states, a webhook and its test, and your linked sign-in methods. It also sends
   the record of the phone, sometimes its notification token, and requests for our
-  server to work out budget alerts. It sends its crash reports to Sentry,
-  registers with Google's Firebase for its notification token, and asks Google
-  Play about subscriptions when you open Settings › Subscription; if Google Play
-  reports one, the app sends our server its purchase token, product ID and the
-  app's package name, for checking.</p>
+  server to work out budget alerts. It sends its crash reports to Sentry and
+  registers with Google's Firebase for its notification token. Since 1.64.0 it
+  does not ask Google Play about subscriptions (see <em>Third-party
+  sub-processors</em>).</p>
   <h2 id="consent">When the scanning starts, and what you agree to first</h2>
   <p><em>(Added in v1.50. It corrects something this page previously left implied,
   and the correction is a change to the app, not only to the wording here.)</em></p>
@@ -536,7 +535,13 @@
   Code's token; in the direct-download build, possibly once for Zed's own
   credential, if you use Zed; and, for a provider whose cookie source is
   "Automatic" (Cursor's is by default), for your browser's "Safe Storage"
-  item. Declining costs you that provider's quota figures and nothing else.
+  item. From 1.64 the prompt for Claude Code's token can appear only when you
+  click Refresh (or press ⌘R) or Connect Claude Code: a refresh that the app
+  or its background helper starts on its own reads the token only if macOS
+  need not ask, and otherwise, unless another Claude source answers, CLI Pulse
+  shows "Keychain access needs approval" for Claude (in 1.63 and earlier, such
+  a refresh could bring up the prompt).
+  Declining costs you that provider's quota figures and nothing else.
   With Strict privacy mode on (Settings → Privacy), CLI Pulse reads none of
   these on its own, so macOS has nothing to ask (a Companion CLI 1.30.0 or
   earlier is the exception: see its section).</li>
@@ -970,8 +975,8 @@
   Mac and on Android, and in Settings on iPhone) deletes your account and the
   records linked to it in our database (see <a href="#delete-account">Deleting your account</a> for what
   stays). On Android it then deletes what the
-  app itself keeps on the phone, except files you exported, and returns to the
-  sign-in screen; what its libraries keep stays until you uninstall the app (see
+  app itself keeps on the phone, files you exported included, and returns to
+  the sign-in screen; what its libraries keep stays until you uninstall the app (see
   the table). If our server cannot delete the account, for example because the
   phone is offline, the app says so, keeps you signed in and deletes nothing
   (unless our server refuses its sign-in meanwhile, as the table describes).
@@ -997,8 +1002,9 @@
   without renewing the sign-in first, to end your account's sign-ins on every
   device.</li>
   <li><strong>Sign out on Android:</strong> Settings → Sign Out deletes the app's sign-in
-  details and saved usage figures from the phone first, without waiting for
-  the network (a deletion that fails is retried, also after a restart, as the
+  details, saved usage figures and exported files from the phone first,
+  without waiting for the network (a deletion that fails is retried, also
+  after a restart, as the
   table describes), then asks our server to end this phone's sign-in only, in the
   same way as the item above (renewing it first if needed, at most about 30
   seconds in all, no later retry). Your other devices stay signed in. After
@@ -1022,13 +1028,17 @@
   Apple (iPhone only), Google or GitHub as a way to sign in to your account, or removes one while another way
   to sign in remains.</li>
   <li><strong>Export:</strong> Use the Export menu in the Overview tab (Mac and Android) to save
-  a PDF or CSV of the data it shows. On Android the file is first written to
-  the app's cache folder and then handed to the app you pick in Android's share
-  menu. It stays in that folder, also after you sign out or delete your
-  account, until Android clears the app's cache or you uninstall the app. Each
-  of the four kinds of CSV export replaces the previous file of its kind, so up
-  to four CSV files stay; PDF reports are named by date, so one stays for each
-  day you export one.</li>
+  a PDF or CSV: on the Mac, of the data the Overview shows; on Android, of what
+  the app fetches from your account when you export (in Try Demo, the sample
+  data; see the table). On Android the file is first written to the app's cache
+  folder and then handed to the app you pick in Android's share menu. It stays
+  in that folder until you sign out, delete your account in the app, leave Try
+  Demo or our server refuses the phone's sign-in (see the table), unless
+  Android clears the app's cache or you uninstall the app first. Each of the
+  four kinds of CSV export replaces the previous file of its kind, so up to
+  four CSV files stay; PDF reports are named by date, so one stays for each day
+  you export one. (Android 1.63.0 and earlier kept these files after a sign-out
+  or account deletion; files they exported are deleted at the next of these.)</li>
   <li><strong>Stop product email:</strong> every product email we send carries a one-click opt
   out, and honouring it is immediate and permanent. You can also email
   yyyyy.yeyuhe@gmail.com and ask. Opting out never affects your account, your
@@ -1059,7 +1069,8 @@
   at once: an Android phone that was signed in keeps what it saved until our
   server refuses its sign-in, which the app finds out when it starts, while it is
   open, or in its background sync (not while the phone is offline). It then
-  deletes its sign-in details and saved usage figures together, as Sign Out does.
+  deletes its sign-in details, saved usage figures and exported files together,
+  as Sign Out does.
   Until then it goes on sending its usual requests, its background sync's
   included, with the old sign-in.</p>
   <h2 id="product-email">Product email</h2>
@@ -1096,8 +1107,9 @@
   <li><strong>What the Android app keeps on the phone</strong> stays until you sign out, delete
   your account in the app, our server refuses its sign-in, or you uninstall the
   app (the table above lists the exceptions, including what its libraries
-  keep). Files you export stay in the
-  app's cache folder until Android clears it or you uninstall the app.</li>
+  keep). Files you export, which are in the app's cache folder, go at the same
+  times and also when you leave Try Demo; Android may delete them sooner when
+  it clears that folder.</li>
   <li><strong>Your Android phone's record in your account</strong> (its maker, model, Android
   version and any notification token) stays until you delete your account.
   Signing out does not remove it and the app has no way to; each sign-in after
@@ -1167,7 +1179,8 @@
   sends your iPhone. Receipt validation forwards only the StoreKit JWS and
   product ID.</li>
   <li><strong>Google</strong> — used for Sign in with Google at the user's option. The Android
-  app also uses two other Google services. <strong>Firebase Cloud Messaging:</strong> when
+  app also uses another Google service, and 1.63.0 and earlier used a second
+  one. <strong>Firebase Cloud Messaging:</strong> when
   the app starts, whether or not you are signed in and in Try Demo too,
   Firebase registers this install of the app with Google and renews the
   registration from time to time. It sends Google a random installation ID and
@@ -1177,12 +1190,13 @@
   Google in its own way, and gets back the notification token. That is
   Firebase's default, which our code does not change; signing out does not
   remove the registration, and our server sends nothing through it. <strong>Google
-  Play:</strong> the first time you open Settings ›
-  Subscription (also in Try Demo), and again whenever Google Play's billing
-  service reconnects while the app stays open, the app asks Google Play on the
-  phone which CLI Pulse subscriptions exist and whether your Google account has
-  one, and Google's billing library may send Google its own records of those
-  requests. Nothing can be bought on Android. Only if Google Play reported a CLI
+  Play:</strong> nothing can be bought on Android, and since 1.64.0 the app does not
+  ask Google Play about subscriptions. In 1.63.0 and earlier, the first time
+  you opened Settings › Subscription (also in Try Demo), and again whenever
+  Google Play's billing service reconnected while the app stayed open, the app
+  asked Google Play on the phone which CLI Pulse subscriptions exist and
+  whether your Google account has one, and Google's billing library could send
+  Google its own records of those requests. Only if Google Play reported a CLI
   Pulse subscription would the app confirm it to Google Play (if it was not yet
   confirmed) and send our server its purchase token, product ID and the app's
   package name, for us to check with Google Play. <strong>Gmail</strong> hosts our support
