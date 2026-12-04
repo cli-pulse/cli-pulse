@@ -3,7 +3,7 @@
 CLI Pulse is a developer app for monitoring usage, quotas, resets, sessions,
 and alerts across 50+ AI coding providers — and for remotely watching and
 steering your Mac's AI-CLI agents from your phone. Available on macOS, iOS,
-watchOS, and Android (beta).
+watchOS, and Android.
 
 This repository is the **public distribution and trust-documentation** repo
 for CLI Pulse. It exists so users can:
@@ -31,7 +31,7 @@ pair the macOS app's local helper, then from iPhone or iPad watch your
 managed AI-CLI sessions live, send prompts, approve or deny permission
 requests, and keep an eye on a whole swarm of agents — without touching your
 Mac. Remote control is built into the direct-download Mac build but is not
-switched on in CLI Pulse 1.56. When it is, the phone and the Mac connect to
+switched on yet. When it is, the phone and the Mac connect to
 each other directly over your local or private network, not through CLI
 Pulse servers.
 
@@ -39,7 +39,7 @@ The product spans:
 
 - a macOS menu-bar app with a local helper
 - an iOS / iPadOS / watchOS app
-- an Android app (beta)
+- an Android app
 
 ---
 
@@ -48,15 +48,15 @@ The product spans:
 | Platform | Where |
 |----------|-------|
 | iOS / iPadOS / watchOS | [App Store](https://apps.apple.com/app/cli-pulse/id6761163709) |
-| macOS | [Signed & notarized DMG on GitHub Releases](https://github.com/JasonYeYuhe/cli-pulse/releases/latest) |
-| Android (beta) | [Google Play internal testing](https://play.google.com/apps/internaltest/4699926885235347963) or [APK on GitHub Releases](https://github.com/JasonYeYuhe/cli-pulse/releases/latest) |
+| macOS | [Mac App Store](https://apps.apple.com/app/cli-pulse/id6761163709), or the [signed & notarized DMG on GitHub Releases](https://github.com/cli-pulse/cli-pulse-distrib/releases/latest) (Apple silicon) |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.clipulse.android) |
 
 Binaries obtained from any source not listed above are **not** authentic and
 may have been modified. Please report unofficial redistributions to
 **yyyyy.yeyuhe@gmail.com**.
 
 The published landing page lives at
-<https://jasonyeyuhe.github.io/cli-pulse/>.
+<https://cli-pulse.github.io/cli-pulse/>.
 
 ---
 
