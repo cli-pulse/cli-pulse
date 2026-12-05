@@ -47,15 +47,18 @@
     <br><br>
     This page is the single source of truth for what we collect. If you find anything in the apps, their App Store or Google Play listings, or the GitHub README that contradicts this page, <strong>this page wins</strong> — please <a href="https://github.com/cli-pulse/cli-pulse/issues">open an issue</a>.
     <br><br>
-    It describes CLI Pulse 1.64.
+    It describes CLI Pulse 1.65.
   </div>
 
   <h2>What this covers</h2>
   <ul>
   <li><strong>The Mac app</strong>, which comes in two builds:<ul>
   <li>the <strong>App Store build</strong>, which runs in Apple's App Sandbox: outside its
-  own container it reads files only through the folder access you grant it
-  in Settings › Advanced › CLI Tool Access;</li>
+  own container it reads files only through the folder access you grant
+  it by choosing a folder in macOS's own panel. The panel opens from
+  Settings › Advanced › CLI Tool Access, from “Allow access to ~/.codex” on
+  the Codex card (since 1.57) and, from 1.65, from “Finish setup” and from
+  “Choose Home Folder…” under “Last cloud upload” in Settings;</li>
   <li>the <strong>direct-download build</strong> (from our website or GitHub, and the one
   Homebrew installs), which is not sandboxed and reads the files named in
   this page directly.</li>
@@ -78,8 +81,8 @@
   <li><strong>The iPhone app</strong> (with its widgets) and <strong>the Apple Watch app</strong>. They show
   what your Macs synced. They read nothing from AI tools on the phone or watch.</li>
   <li><strong>The Android app</strong> (from Google Play). This page describes Android version
-  1.64.0; earlier Android versions, such as 1.63.0, 1.62.0 and 1.37.0, differ and
-  are not described here, except where noted, such as the Sign Out of 1.62.0 and
+  1.65.0; earlier Android versions, such as 1.64.0, 1.63.0, 1.62.0 and 1.37.0,
+  differ and are not described here, except where noted, such as the Sign Out of 1.62.0 and
   earlier, which also signs your other devices out (see <em>Your controls</em>). It
   shows what your Macs synced to your account and reads nothing from AI tools on
   the phone. This release has no place to enter a provider API key, so it
@@ -123,14 +126,14 @@
   <td>Sent only to that provider, as a <code>Cookie</code> header</td>
   </tr>
   <tr>
-  <td><strong>Provider cookies read from your browsers</strong>, only for a provider whose cookie source is "Automatic" (Cursor's is until you change it; any other provider's only if you choose it), and not while Strict privacy mode is on</td>
+  <td><strong>Provider cookies read from your browsers</strong>, only for a provider whose cookie source is "Automatic" (from 1.65 in the direct-download build only; Cursor's is until you change it, any other provider's only if you choose it), and not while Strict privacy mode is on</td>
   <td>Read from that browser's cookie store (macOS may ask you to let CLI Pulse use the browser's "Safe Storage" Keychain item)</td>
   <td class="good">❌ Never</td>
   <td>Sent only to that provider</td>
   </tr>
   <tr>
   <td><strong>Tokens that AI CLIs keep on your Mac</strong>: <code>~/.codex/auth.json</code>, <code>~/.claude/.credentials.json</code>, <code>~/.gemini/oauth_creds.json</code>, <code>~/.local/share/kilo/auth.json</code>, and Claude Code's Keychain item</td>
-  <td>Read where each CLI keeps them. The app copies the file-based ones into a Keychain item that only CLI Pulse's own programs can read</td>
+  <td>Read where each CLI keeps them. The app copies the file-based ones into a Keychain item that only CLI Pulse's own programs can read, and keeps a copy of Claude Code's Keychain item in one of its own, so that macOS need not ask at every refresh. “Not now”, signing out and deleting your account leave that copy in place; it goes when Anthropic refuses its token, when you remove the last Claude account that uses this Mac's login in Settings › Providers (shown while your account is paired), or when you delete it in Keychain Access</td>
   <td class="good">❌ Never</td>
   <td>Sent only to that provider, for live quota (and, since v1.57, Codex's limit reset credits; since 1.63.2, your Claude plan's name: CLI Pulse asks Anthropic for your account profile and keeps only the plan's name and rate-limit tier from it, on your Mac)</td>
   </tr>
@@ -177,7 +180,7 @@
   <td>So every device uses the same settings</td>
   </tr>
   <tr>
-  <td><strong>This Mac's helper readings</strong>: CPU and memory load, how many AI CLI sessions are running, whether each installed AI CLI is signed in with a subscription or an API key (where the built-in agent or the Companion CLI can tell), and whether each provider's check worked, or why not (for example not signed in, or keychain access declined)</td>
+  <td><strong>This Mac's helper readings</strong>: CPU and memory load, how many AI CLI sessions are running, whether each installed AI CLI is signed in with a subscription or an API key (where the built-in agent or the Companion CLI can tell), and whether each provider's check worked, or why not (for example not signed in, keychain access declined or, in the App Store build, no access to that tool's folder); from 1.65 also whether the last scan of your session logs found usage, found none or, in the App Store build, had no folder access, and whether the app or its background helper sent these results</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes, while signed in and this Mac is paired</td>
   <td>Load and session count show on your other devices. The rest are diagnostics for us, such as why a provider shows nothing</td>
@@ -192,7 +195,7 @@
   <td><strong>Your Android phone's maker and model</strong> (such as "Google Pixel 8", not a name you gave it) <strong>and its Android version</strong>, with fixed labels and the time the record was added. The app's background sync sends it the first time it runs after you sign in (at most every 15 minutes, while the phone is online and its battery is not low)</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes, once per sign-in</td>
-  <td>Lists the phone among your devices. Signing out does not remove it, and each later sign-in on the phone adds another; the app cannot remove them, and they are deleted with your account</td>
+  <td>Adds the phone to your account's list of devices, so for about half an hour the apps can count it as an online device (the Android app's own Devices screen leaves phones out). Signing out does not remove it, and each later sign-in on the phone adds another; the app cannot remove them, and they are deleted with your account</td>
   </tr>
   <tr>
   <td><strong>Machine readings</strong> (Companion CLI only): battery charge, health, cycle count and temperature, thermal state, temperature and fan sensors, load, uptime, memory pressure, swap and disk space, Low Power Mode, and the state of machine controls</td>
@@ -231,10 +234,10 @@
   <td>Signs you in. Supabase keeps it only as a hash</td>
   </tr>
   <tr>
-  <td><strong>Your name and profile details from Apple, Google or GitHub</strong>, if you sign in with one of them (on iPhone, including one you link in Settings › Linked Accounts; on Android, Google or GitHub, including one you link in the Android app's Settings › Linked Accounts)</td>
+  <td><strong>Your name and profile details from Apple, Google or GitHub</strong>, if you sign in with one of them (on iPhone, including one you link in Settings › Linked Accounts; on the Mac, from 1.65, Google or GitHub, and Apple in the App Store build only; on Android, Google or GitHub, including one you link in the Android app's Settings › Linked Accounts)</td>
   <td>Supabase Auth</td>
   <td class="sync">✅ Yes, if that provider shares them</td>
-  <td>Supabase keeps what the sign-in provider hands it. When you sign in with Apple on iPhone, or with Google on Android, the app also passes on the name Apple or Google gives it</td>
+  <td>Supabase keeps what the sign-in provider hands it. When you sign in with Apple on iPhone or on the Mac, or with Google on Android, the app also passes on the name Apple or Google gives it</td>
   </tr>
   <tr>
   <td><strong>Apple / Google / GitHub sign-in tokens</strong> (during sign-in)</td>
@@ -249,10 +252,10 @@
   <td>Keeps you signed in</td>
   </tr>
   <tr>
-  <td><strong>What else the Android app keeps on the phone</strong>: your account's ID, name and email; the ID of the phone's record in your account; whether Try Demo is on; while a GitHub sign-in or account link you started in the browser is unfinished, a one-time code for finishing it; a random ID the app gives each sign-in on the phone, and when the phone received its current sign-in token; as last fetched from your account, the Overview's totals for today (tokens, estimated cost, and how many sessions, devices and open alerts) and up to 30 days of daily usage (per day, provider and model: token counts and cost); and files you export from the Overview (a CSV of your account's AI CLI sessions, providers, alerts or 30 days of daily usage per provider and model, or a PDF report of its totals, providers, top sessions, daily cost and cost forecast; the app fetches these from your account when you export, and in Try Demo uses the sample data)</td>
-  <td>The totals and daily usage in the app's own database (<code>cli_pulse_cache</code>), which the app does not encrypt; exported files in the app's cache folder; everything else in the app's encrypted preferences (<code>cli_pulse_secure_prefs</code>). Sign Out deletes all of it, exported files included, before it contacts our server, without waiting for the network (only a count of sign-in attempts, a note that the one-time clean-up below has run and, if it ever ran, a note that the recovery below ran stay; if the phone fails to delete part of the totals and daily usage or of the exported files, the app keeps a note of that and tries again, also after a restart, until they are gone), and Delete Account does the same once our server has deleted the account. Exit Demo Mode deletes what the encrypted preferences hold and the exported files, keeping the same notes as Sign Out. The same deletion happens, and the app returns to the sign-in screen (saying your session expired, if the app is open at the time), when our server definitively refuses the saved sign-in: when it answers that the sign-in or your account no longer exists, refuses to renew the sign-in, or answers that the sign-in has expired while the phone holds no token to renew it with. That happens, for example, after the account is deleted from another device, or after a sign-out on a device running an older version (see <em>Your controls</em>); the app finds out when it starts, while it is open, or in its background sync, whichever asks our server first. Any other answer (no connection, a server error, or a refusal our server does not explain that way) keeps you signed in and deletes nothing. The saved sign-in lasts an hour, and the app renews it before any request that needs it, its check at start-up included, so coming back to the app after some time away does not sign you out. If the app is closed before such a deletion has finished, it finishes the next time the app starts. The first time 1.63.0 or a later version starts with no one signed in and Try Demo off, it also deletes totals and daily usage that an earlier version left on the phone, and, if that first version is 1.64.0 or later, exported files too (on a phone that already ran 1.63.0 this clean-up has run and does not run again). If, when it starts, the app cannot open its encrypted preferences, waits a moment and tries again, and the second attempt shows they can no longer be decrypted with their key (for example after they were copied to another phone without it), it deletes them, so the app starts signed out (from the next launch, if that one still fails); it then deletes the saved totals and daily usage and the exported files too, finishing that on a later start if the app is closed first. Any other failure to open them deletes nothing, and the key itself is never deleted. A sign-in code you abandon stays until you start another, sign in, start Try Demo or sign out (it is no longer used after 10 minutes). Apart from these deletions, exported files stay until Android clears the app's cache or you uninstall the app (each of the four kinds of CSV export replaces the previous file of its kind; PDF reports are named by date, so one stays for each day you export one); files exported with 1.63.0 or earlier are deleted at the first of these deletions after the update. Uninstalling the app deletes all of it</td>
+  <td><strong>What else the Android app keeps on the phone</strong>: your account's ID, name and email; the ID of the phone's record in your account; whether Try Demo is on; while a GitHub sign-in or account link you started in the browser is unfinished, a one-time code for finishing it; while you are signing in, the email address typed on the sign-in screen, the address a sign-in code was last sent to and when, never the code or your password; a random ID the app gives each sign-in on the phone, and when the phone received its current sign-in token; as last fetched from your account, the Overview's totals for today (tokens, estimated cost, and how many sessions, devices and open alerts) and up to 30 days of daily usage (per day, provider and model: token counts and cost); and files you export from the Overview (a CSV of your account's AI CLI sessions, providers, alerts or 30 days of daily usage per provider and model, or a PDF report of its totals, providers, top sessions, daily cost and cost forecast; the app fetches these from your account when you export, and in Try Demo uses the sample data)</td>
+  <td>The totals and daily usage in the app's own database (<code>cli_pulse_cache</code>), which the app does not encrypt; exported files in the app's cache folder; those addresses and that time in the screen state that Android keeps for the app in the phone's memory (signing in or starting Try Demo removes them, and so does swiping the app away or restarting the phone; the app does not go back to a code over an hour old); everything else in the app's encrypted preferences (<code>cli_pulse_secure_prefs</code>). Sign Out deletes all of it, exported files included, before it contacts our server, without waiting for the network (only a count of sign-in attempts, a note that the one-time clean-up below has run and, if it ever ran, a note that the recovery below ran stay; if the phone fails to delete part of the totals and daily usage or of the exported files, the app keeps a note of that and tries again, also after a restart, until they are gone), and Delete Account does the same once our server has deleted the account. Exit Demo Mode, or Sign In in the “Sample data” bar that Try Demo shows, deletes what the encrypted preferences hold and the exported files, keeping the same notes as Sign Out. The same deletion happens, and the app returns to the sign-in screen (saying your session expired, if the app is open at the time), when our server definitively refuses the saved sign-in: when it answers that the sign-in or your account no longer exists, refuses to renew the sign-in, or answers that the sign-in has expired while the phone holds no token to renew it with. That happens, for example, after the account is deleted from another device, or after a sign-out on a device running an older version (see <em>Your controls</em>); the app finds out when it starts, while it is open, or in its background sync, whichever asks our server first. Any other answer (no connection, a server error, or a refusal our server does not explain that way) keeps you signed in and deletes nothing. The saved sign-in lasts an hour, and the app renews it before any request that needs it, its check at start-up included, so coming back to the app after some time away does not sign you out. If the app is closed before such a deletion has finished, it finishes the next time the app starts. The first time 1.63.0 or a later version starts with no one signed in and Try Demo off, it also deletes totals and daily usage that an earlier version left on the phone, and, if that first version is 1.64.0 or later, exported files too (on a phone that already ran 1.63.0 this clean-up has run and does not run again). If, when it starts, the app cannot open its encrypted preferences, waits a moment and tries again, and the second attempt shows they can no longer be decrypted with their key (for example after they were copied to another phone without it), it deletes them, so the app starts signed out (from the next launch, if that one still fails); it then deletes the saved totals and daily usage and the exported files too, finishing that on a later start if the app is closed first. Any other failure to open them deletes nothing, and the key itself is never deleted. A sign-in code you abandon stays until you start another, sign in, start Try Demo or sign out (it is no longer used after 10 minutes). Apart from these deletions, exported files stay until Android clears the app's cache or you uninstall the app (each of the four kinds of CSV export replaces the previous file of its kind; PDF reports are named by date, so one stays for each day you export one); files exported with 1.63.0 or earlier are deleted at the first of these deletions after the update. Uninstalling the app deletes all of it</td>
   <td class="good">❌ No (the one-time code goes to Supabase Auth once, to finish that sign-in)</td>
-  <td>Shows who is signed in, tells one sign-in on the phone from the next, finishes a browser sign-in, and lets you share an export. This release saves the totals and daily usage but never reads them back</td>
+  <td>Shows who is signed in, tells one sign-in on the phone from the next, finishes a browser sign-in, lets you leave the app to read a code in your mail, and lets you share an export. This release saves the totals and daily usage but never reads them back</td>
   </tr>
   <tr>
   <td><strong>What the Android app's libraries keep on the phone</strong>: Google's Firebase keeps a random ID for this install of the app, a sign-in token of its own, the notification token, and a record of the days it was used, which it sends to Google with its requests; Google's log uploader may keep events it has not yet sent to Google (in 1.63.0 and earlier, Google Play's billing library could add some once you opened Settings › Subscription); Sentry keeps its own random installation ID, a running copy of its latest breadcrumbs and device details, and any crash reports not yet sent; Android keeps the background sync's schedule</td>
@@ -310,7 +313,7 @@
   </tr>
   <tr>
   <td><strong>Network details of every request to our server</strong>, from every app: your IP address, and the approximate location (city and country) that our hosting provider works out from it and records with the request; the label each request carries, which names the app, or the library or browser making the request, usually with version numbers (for the Mac, iPhone and Apple Watch apps, also the system's); and the address each request asks for, which can include your account's ID</td>
-  <td>Supabase's request and sign-in logs, kept for about 90 days; for each attempt to pair a Mac, our own database, until the cleanup after it is an hour old (at most about a day); and, with each sign-in, Supabase Auth's record of that session, which stays until you delete your account unless a sign-out removes it. Our server does not remove the record of an expired or abandoned session on its own. A sign-out removes it only if our server accepts the app's sign-out request (from 1.63 an app renews a sign-in that has expired, or is about to, before sending the request, or else, if our server refuses the request because of its sign-in, renews it then and sends the request once more; it renews at most once, waits at most 10 seconds for a renewal already under way, and then spends at most 20 seconds on the network. 1.62 and earlier send the request once, without renewing first). Signing out while offline, or with an expired sign-in that can no longer be renewed, leaves the record. From 1.63 a sign-out removes only that device's record; in 1.62 and earlier it removed the records of all your devices. So from 1.63 a Sign Out also does not remove the record of a session that a sign-in or link started but the app did not keep: one whose answer came after you had cancelled that sign-in, started another, chosen Try Demo or signed out, and, on iPhone 1.63, the session that linking a sign-in method (Settings › Linked Accounts) replaced. Such a record stays until you delete your account. The exception is a link on Android (from 1.63.0) and, from 1.64, on iPhone: as soon as the link answers, the app asks our server to remove the session the link replaced on the phone or, if the app could not keep the link's new session, that new session; when that request fails, the record stays. On iPhone, the app asks to remove the replaced session only when the link brought its own refresh token (different from the replaced session's) and the app can tell the two sessions apart (their sign-in tokens name different sessions); otherwise that session's record stays</td>
+  <td>Supabase's request and sign-in logs, kept for about 90 days; for each attempt to pair a Mac, our own database, until the cleanup after it is an hour old (at most about a day); and, with each sign-in, Supabase Auth's record of that session, which stays until you delete your account unless a sign-out removes it. Our server does not remove the record of an expired or abandoned session on its own. A sign-out removes it only if our server accepts the app's sign-out request (from 1.63 an app renews a sign-in that has expired, or is about to, before sending the request, or else, if our server refuses the request because of its sign-in, renews it then and sends the request once more; it renews at most once, waits at most 10 seconds for a renewal already under way, and then spends at most 20 seconds on the network. 1.62 and earlier send the request once, without renewing first). Signing out while offline, or with an expired sign-in that can no longer be renewed, leaves the record. From 1.63 a sign-out removes only that device's record; in 1.62 and earlier it removed the records of all your devices. So from 1.63 a Sign Out also does not remove the record of a session that a sign-in or link started but the app did not keep: one whose answer came after you had cancelled that sign-in, started another, chosen Try Demo or signed out, one whose sign-in on a Mac, iPhone or Apple Watch failed after our server had accepted it (for example because the connection dropped before the app had read your profile), and, on iPhone 1.63, the session that linking a sign-in method (Settings › Linked Accounts) replaced. Such a record stays until you delete your account. There are two exceptions. From 1.65, when a sign-in on a Mac, iPhone or Apple Watch fails because the app could not read your profile after our server had accepted it, the app asks our server at once to remove that session; when that request fails too, the record stays. The other is a link on Android (from 1.63.0) and, from 1.64, on iPhone: as soon as the link answers, the app asks our server to remove the session the link replaced on the phone or, if the app could not keep the link's new session, that new session; when that request fails, the record stays. On iPhone, the app asks to remove the replaced session only when the link brought its own refresh token (different from the replaced session's) and the app can tell the two sessions apart (their sign-in tokens name different sessions); otherwise that session's record stays</td>
   <td class="sync">✅ Yes, with every request</td>
   <td>Running and protecting the service (pairing attempts are counted to limit their rate). Deleting your account does not remove log entries already written</td>
   </tr>
@@ -472,10 +475,11 @@
   it read the credentials your AI CLIs keep and asked their providers for your
   quota; and it uploaded what it found, such as that quota and your daily usage,
   to your account. Without an account, and on a signed-in Mac that was not
-  synced, the app honored "Not now". Since v1.55 it honors it on a synced Mac
-  too, where it still shows what your account already holds. "Choose again…" is
-  also new in v1.55; before, the only way to change the answer while signed in
-  was to sign out.</p>
+  synced, the app honored "Not now", apart from two controls in Settings (see
+  <em>Which parts follow your answer, and when</em>). Since v1.55 it honors it on a
+  synced Mac too, with the same exception up to 1.64, and still shows there what
+  your account already holds. "Choose again…" is also new in v1.55; before, the
+  only way to change the answer while signed in was to sign out.</p>
   <p>Starting the scan turns on:</p>
   <ul>
   <li><strong>Session logs: the last 30 days, and up to a year if you allow it</strong> —
@@ -534,7 +538,8 @@
   <li><strong>macOS Keychain prompts, which macOS shows you itself</strong>: once for Claude
   Code's token; in the direct-download build, possibly once for Zed's own
   credential, if you use Zed; and, for a provider whose cookie source is
-  "Automatic" (Cursor's is by default), for your browser's "Safe Storage"
+  "Automatic" (Cursor's is by default; from 1.65 the App Store build reads no
+  browser for any provider), for your browser's "Safe Storage"
   item. From 1.64 the prompt for Claude Code's token can appear only when you
   click Refresh (or press ⌘R) or Connect Claude Code: a refresh that the app
   or its background helper starts on its own reads the token only if macOS
@@ -560,7 +565,12 @@
   <h3>Which parts follow your answer, and when</h3>
   <ul>
   <li><strong>The app</strong> acts on your answer from its next refresh. A refresh already
-  running when you answer finishes.</li>
+  running when you answer finishes. Two controls did not follow it: from 1.50
+  to 1.64, after "Not now", Force Rescan in Settings → Advanced → CLI Tool
+  Access, or granting a folder there, read your session logs once. What they
+  read stayed on this Mac, except in 1.50 to 1.54 on a Mac synced to your
+  account, which went on syncing after "Not now" (see above). From 1.65 they
+  read nothing while the scan is off.</li>
   <li><strong>The background helper</strong> (v1.55) asks before it reads anything, again after
   reading, and again before each upload; the app tells it about a new answer or
   a sign-in change at once. An answer that arrives while it is part-way through
@@ -759,10 +769,10 @@
   <li><strong>App Sandbox</strong> is enabled in the App Store build
   (<code>com.apple.security.app-sandbox</code>), for the app and its background helper;
   there, file access outside the app container requires security-scoped
-  bookmarks you grant explicitly in Settings → Advanced → CLI Tool Access. The
-  direct-download build, its background helper and built-in agent, and the
-  Companion CLI are not sandboxed: they read the files named in this page
-  directly.</li>
+  bookmarks you grant explicitly, by choosing a folder in macOS's own panel
+  (<em>What this covers</em> says where it opens). The direct-download build, its
+  background helper and built-in agent, and the Companion CLI are not sandboxed:
+  they read the files named in this page directly.</li>
   <li><strong>Android permissions and backup.</strong> The Android app asks Android for no
   access to your files, photos, contacts, location, camera, microphone, calls
   or list of other apps (our hosting provider still works out an approximate
@@ -937,11 +947,13 @@
   </ul>
   <h2 id="controls">Your controls</h2>
   <ul>
-  <li><strong>Folder access (App Store build):</strong> Settings → Advanced → CLI Tool Access
-  grants it. The app has no button to take back a single grant: turning the
-  local scan off, or signing out, stops every read, and the grants are kept in
-  CLI Pulse's app-group folder (<code>~/Library/Group Containers/group.yyh.CLI-Pulse</code>)
-  until that folder is deleted.</li>
+  <li><strong>Folder access (App Store build):</strong> you grant it in macOS's own folder panel,
+  from the places named in <em>What this covers</em>. You can choose your home folder, or
+  only <code>.claude</code> and <code>.codex</code>. The app has no button to take back a single
+  grant: turning the local scan off, or signing out, stops every read, and the
+  grants are kept in CLI Pulse's app-group folder
+  (<code>~/Library/Group Containers/group.yyh.CLI-Pulse</code>) until that folder is
+  deleted.</li>
   <li><strong>Disable Yield Score / git tracking:</strong> Settings → Advanced → "Track git
   activity (Yield Score)" toggle (Mac). Off by default. Only the Companion CLI
   collects git activity, and it checks the toggle every cycle, so turning it off
