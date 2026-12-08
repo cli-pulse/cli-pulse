@@ -132,8 +132,8 @@
   <td>Sent only to that provider</td>
   </tr>
   <tr>
-  <td><strong>Tokens that AI CLIs keep on your Mac</strong>: <code>~/.codex/auth.json</code>, <code>~/.claude/.credentials.json</code>, <code>~/.gemini/oauth_creds.json</code>, <code>~/.local/share/kilo/auth.json</code>, and Claude Code's Keychain item</td>
-  <td>Read where each CLI keeps them. The app copies the file-based ones into a Keychain item that only CLI Pulse's own programs can read, and keeps a copy of Claude Code's Keychain item in one of its own, so that macOS need not ask at every refresh. “Not now”, signing out and deleting your account leave that copy in place; it goes when Anthropic refuses its token, when you remove the last Claude account that uses this Mac's login in Settings › Providers (shown while your account is paired), or when you delete it in Keychain Access</td>
+  <td><strong>Tokens that AI CLIs keep on your Mac</strong>: <code>~/.codex/auth.json</code>, <code>~/.claude/.credentials.json</code>, <code>~/.gemini/oauth_creds.json</code>, Antigravity's <code>~/.gemini/antigravity-cli/antigravity-oauth-token</code>, <code>~/.local/share/kilo/auth.json</code>, and Claude Code's Keychain item</td>
+  <td>Read where each CLI keeps them. Antigravity's is only read: since 1.65.1 CLI Pulse renews its token in memory, never writes that file, and asks Google for Antigravity's limits with it before trying the Gemini CLI's login. The app copies the other file-based ones into a Keychain item that only CLI Pulse's own programs can read, and keeps a copy of Claude Code's Keychain item in one of its own, so that macOS need not ask at every refresh. “Not now”, signing out and deleting your account leave that copy in place; it goes when Anthropic refuses its token, when you remove the last Claude account that uses this Mac's login in Settings › Providers (shown while your account is paired), or when you delete it in Keychain Access</td>
   <td class="good">❌ Never</td>
   <td>Sent only to that provider, for live quota (and, since v1.57, Codex's limit reset credits; since 1.63.2, your Claude plan's name: CLI Pulse asks Anthropic for your account profile and keeps only the plan's name and rate-limit tier from it, on your Mac)</td>
   </tr>
@@ -535,6 +535,20 @@
   attempt, how many attempts in a row failed, and a one-way fingerprint of the
   expired sign-in token, and it uses a lock file while an attempt runs. Claude
   Code may ask macOS for keychain access.</li>
+  <li><strong>Starting Claude Code to read your Claude usage</strong> (direct-download build,
+  from 1.65.1). When Anthropic refuses the sign-in that Claude Code keeps in your
+  Keychain, CLI Pulse starts Claude Code on your Mac, in a temporary folder of
+  its own, with your plugins, hooks, MCP servers, skills and CLAUDE.md files
+  turned off. It types <code>/usage</code>, reads the usage Claude Code shows, and sends
+  Claude no prompt. Claude Code uses its sign-in as it does whenever it starts:
+  if that sign-in has expired, Claude Code renews it, which rewrites its
+  Keychain item; CLI Pulse never uses the renewal token itself. This happens
+  whether or not "Renew Claude Code's sign-in when it expires" is on. It does
+  not happen while your screen is locked, or while Strict privacy mode or
+  "Skip Claude Code keychain access" is on, and after a failed attempt CLI
+  Pulse waits at least two minutes before the next. Claude Code may ask macOS
+  for keychain access. Before 1.65.1 this step started Claude Code in a mode
+  that never reads its sign-in, so it showed no usage and renewed nothing.</li>
   <li><strong>macOS Keychain prompts, which macOS shows you itself</strong>: once for Claude
   Code's token; in the direct-download build, possibly once for Zed's own
   credential, if you use Zed; and, for a provider whose cookie source is
