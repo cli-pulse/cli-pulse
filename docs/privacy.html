@@ -47,7 +47,7 @@
     <br><br>
     This page is the single source of truth for what we collect. If you find anything in the apps, their App Store or Google Play listings, or the GitHub README that contradicts this page, <strong>this page wins</strong> — please <a href="https://github.com/cli-pulse/cli-pulse/issues">open an issue</a>.
     <br><br>
-    It describes CLI Pulse 1.65.
+    It describes CLI Pulse 1.66.
   </div>
 
   <h2>What this covers</h2>
@@ -141,7 +141,19 @@
   <td><strong>Contents of your session logs</strong> (<code>~/.codex/sessions/</code>, <code>~/.codex/archived_sessions/</code>, <code>~/.claude/projects/</code>, <code>~/.config/claude/projects/</code>)</td>
   <td>Read on your Mac: in the App Store build through folder access you grant, in the direct-download build directly</td>
   <td class="good">❌ Never</td>
-  <td>Token counts and costs are worked out on your Mac</td>
+  <td>Token counts and costs are worked out on your Mac. From 1.66, if you turn on the Session Notebook, it also reads parts of each conversation (the next row)</td>
+  </tr>
+  <tr>
+  <td><strong>What the Session Notebook reads</strong> (Mac only, from 1.66; off until you turn it on, on the Sessions tab or in Settings › Privacy, and read only while CLI Pulse may scan this Mac): for each Claude Code and Codex session in those logs, its title, its branch, links to its pull requests, the first 120 characters of your first prompt (in Claude Code only; it names a session that has no title), the first 200 of your last prompt, the first 300 of the last answer and the first 200 of a compaction summary, how full its context is, its folder, session id and log files, what state it is in (such as working or waiting for you), and whether it runs in a terminal, in the Claude or Codex app, or as an automated run. It also reads <code>~/.codex/session_index.jsonl</code> (the names Codex gives its threads) and, in <code>~/.claude/sessions/</code>, the record Claude Code keeps for each session it runs (the process, the session id, the folder, its status and what it waits for; never the <code>.key</code> files in that folder). Text that looks like a key or a token is removed before anything is kept, as far as CLI Pulse can tell</td>
+  <td>Cached on your Mac in <code>~/Library/Caches/CLIPulse/session-digests/</code> (in the App Store build, the same folder inside its container), readable only by your macOS account. Deleted when you turn the notebook off, choose “Not now” for the local scan, or sign out</td>
+  <td class="good">❌ Never</td>
+  <td>Shows each session's state, progress and next step on the Sessions tab and in the notebook's window. While Hide personal information is on, no title, branch, text from a conversation, folder or note is shown, and projects are numbered</td>
+  </tr>
+  <tr>
+  <td><strong>Your notes in the Session Notebook</strong> (from 1.66): a next step for each session, whether you pinned it or marked it done, and a note for each project; each kept under its session's key (for a Claude Code session, the name of its log folder, which is made from the session's folder, and its id; for a Codex session, its id, or its log file's path if it has none), or under the project's folder</td>
+  <td><code>~/Library/Application Support/CLIPulse/notebook-v1.json</code> on your Mac (in the App Store build, inside its container), readable only by your macOS account; a file the app cannot read is kept aside next to it, not overwritten. The App Store and direct-download builds each keep their own. Kept until you choose Delete All Notes in Settings › Privacy, which deletes those copies too; turning the notebook off, “Not now” and signing out leave them. Uninstalling the App Store build deletes its container and them with it</td>
+  <td class="good">❌ Never</td>
+  <td>So your notes are there when you come back. A resume command or session id you copy from a card goes to your clipboard</td>
   </tr>
   <tr>
   <td><strong>Daily usage</strong> (per day, provider and model: input, cached and output token counts and a cost estimate; which of your Macs it came from, once that Mac is paired)</td>
@@ -292,6 +304,12 @@
   <td>Kept in memory in the Mac app while it runs, each credit's ID and the ChatGPT account ID only as hashes; never written to disk</td>
   <td class="good">❌ Never, and not to your iPhone or Apple Watch either</td>
   <td>Shown on the Codex card</td>
+  </tr>
+  <tr>
+  <td><strong>What CLI Pulse and Antigravity HUD tell each other</strong> (Mac app only, from 1.66; only if you run <a href="https://github.com/JasonYeYuhe/antigravity-hud">Antigravity HUD</a>, a separate app, click Connect in CLI Pulse and then Allow in Antigravity HUD). CLI Pulse gives it, each time it reads Antigravity's limits: the percentage used of each limit, when each resets, your plan's name and the time of the reading; never a sign-in, and nothing about another provider. While the Gemini card or Gemini's settings are open, and right after you connect, CLI Pulse asks it for its current session and uses only how full the context is, how many tokens a turn adds on average and when the prompt cache expires. Once CLI Pulse has read Antigravity's limits, or once the two are connected, it looks for Antigravity HUD on your Mac, at most every five minutes while it finds none</td>
+  <td>What CLI Pulse reads: in memory while the app runs, never written to disk. The token Antigravity HUD gives it: macOS Keychain on this Mac. What CLI Pulse gives: wherever Antigravity HUD keeps it on your Mac</td>
+  <td class="good">❌ Never. Both apps talk over <code>127.0.0.1</code>, which does not leave your Mac</td>
+  <td>Antigravity HUD can show your official limits, and the Gemini card your session</td>
   </tr>
   <tr>
   <td><strong>Your subscription</strong>, if you buy one in the App Store, or (Android 1.63.0 and earlier only) Google Play reports one for your Google account: the plan, that it is active, when the current period ends, which store, the App Store's product and transaction IDs or Google Play's order ID (or, if Google gives none, the start of the purchase token), and when it was last checked. To check it, the app sends our server the App Store's signed transaction and product ID, or (Android 1.63.0 and earlier; from 1.64.0 the Android app does not ask Google Play) Google Play's purchase token, product ID and the app's package name</td>
@@ -503,6 +521,12 @@
   session's subagents included, named by its project folder. They stay on your
   Mac; of what the logs give, only the daily numbers in the table sync, and only
   when you are signed in.</li>
+  <li><strong>From 1.66, parts of your conversations, only if you turn on the
+  Session Notebook.</strong> Starting the scan does not turn it on. Its
+  invitation on the Sessions tab lists what it reads before you turn it on,
+  and so do the <em>What the Session Notebook reads</em> and <em>Your notes in
+  the Session Notebook</em> rows in the table. Turning it off, “Not now” and
+  signing out delete what it read; your notes stay until you delete them.</li>
   <li><strong>The programs running on your Mac.</strong> To find AI CLI sessions that are running
   now, CLI Pulse reads the command line of each running program and looks for a
   project marker (such as <code>.git</code>) in the folders it names. What it keeps from
@@ -992,6 +1016,15 @@
   default; while it is off, CLI Pulse starts no attempt, and turning it off
   during one asks Claude Code to exit. Strict privacy mode and "Skip Claude
   Code keychain access" also stop it.</li>
+  <li><strong>Session Notebook</strong> (from 1.66): Settings → Privacy →
+  "Session notebook", or the invitation on the Sessions tab, turns it on. Off
+  by default. Turning it off deletes what it read from your conversations;
+  "Delete All Notes…" under it deletes your notes.</li>
+  <li><strong>Antigravity HUD</strong> (from 1.66): Settings → Providers →
+  Gemini → "Disconnect" deletes the token Antigravity HUD gave CLI Pulse. From
+  then on CLI Pulse gives it no limits and asks it for no session; it may
+  still look whether Antigravity HUD is running, as the table says. Not
+  letting CLI Pulse read this Mac stops all of it.</li>
   <li><strong>Disable anonymous install statistics:</strong> Settings → Privacy → "Send
   anonymous install statistics". On by default, disclosed on first launch
   before anything is sent. Strict privacy mode disables it too.</li>
