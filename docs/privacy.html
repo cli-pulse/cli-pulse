@@ -40,14 +40,14 @@
 <body>
 <div class="container">
   <h1>Privacy Policy</h1>
-  <p class="date">CLI Pulse &mdash; Last Updated: December 17, 2026</p>
+  <p class="date">CLI Pulse &mdash; Last Updated: December 25, 2026</p>
 
   <div class="lede">
     CLI Pulse is a developer tool for monitoring usage, quotas, and cost across AI coding providers (Claude, Codex, Gemini, OpenRouter, and others). Our privacy goal is straightforward: <strong>your provider API keys never reach our servers</strong> (CLI Pulse sends each one only to the provider it belongs to). Apart from what signing in needs, crash reports, the anonymous install statistics, a few diagnostic readings about each Mac, the record your Android phone adds to your account each time you sign in on it (with that phone's notification token if it was sent), the network details every request carries, a subscription's receipt sent to us for checking, and what sessions you run through the optional Companion CLI print (all described below), everything else CLI Pulse uploads is there to run the features you use across your devices (showing your usage and alerts, keeping your settings in step, carrying the requests you send to a Mac) or to send alerts where you asked. We also count some of what is linked to your account, in our own database, to understand how the apps are used (see <em>Analytics we do ourselves</em> under <em>Security practices</em>), and this page lists all of it, including the parts that are not numbers.
     <br><br>
     This page is the single source of truth for what we collect. If you find anything in the apps, their App Store or Google Play listings, or the GitHub README that contradicts this page, <strong>this page wins</strong> — please <a href="https://github.com/cli-pulse/cli-pulse/issues">open an issue</a>.
     <br><br>
-    It describes CLI Pulse 1.66.
+    It describes CLI Pulse 1.67.
   </div>
 
   <h2>What this covers</h2>
@@ -132,8 +132,8 @@
   <td>Sent only to that provider</td>
   </tr>
   <tr>
-  <td><strong>Tokens that AI CLIs keep on your Mac</strong>: <code>~/.codex/auth.json</code>, <code>~/.claude/.credentials.json</code>, <code>~/.gemini/oauth_creds.json</code>, Antigravity's <code>~/.gemini/antigravity-cli/antigravity-oauth-token</code>, <code>~/.local/share/kilo/auth.json</code>, and Claude Code's Keychain item</td>
-  <td>Read where each CLI keeps them. Antigravity's is only read: since 1.65.1 CLI Pulse renews its token in memory, never writes that file, and asks Google for Antigravity's limits with it before trying the Gemini CLI's login. The app copies the other file-based ones into a Keychain item that only CLI Pulse's own programs can read, and keeps a copy of Claude Code's Keychain item in one of its own, so that macOS need not ask at every refresh. “Not now”, signing out and deleting your account leave that copy in place; it goes when Anthropic refuses its token, when you remove the last Claude account that uses this Mac's login in Settings › Providers (shown while your account is paired), or when you delete it in Keychain Access</td>
+  <td><strong>Tokens that AI CLIs keep on your Mac</strong>: <code>~/.codex/auth.json</code>, <code>~/.claude/.credentials.json</code>, <code>~/.gemini/oauth_creds.json</code>, <code>~/.local/share/kilo/auth.json</code>, and Claude Code's Keychain item</td>
+  <td>Read where each CLI keeps them. From 1.67 the Mac app only reads the Gemini CLI's sign-in: it renews that token in memory and never writes the file. And it only reads Codex's sign-in: it never renews it and never writes that file. Up to 1.66 CLI Pulse also read Antigravity's sign-in file to ask Google for its limits; from 1.67 it does not (the direct-download build can ask Antigravity's own command-line tool instead, when you click: see <em>Starting Antigravity's command-line tool</em> under <em>When the scanning starts, and what you agree to first</em>). CLI Pulse copies Codex's access token and account ID, not its renewal token, into a Keychain item that only CLI Pulse's own programs can read, so that the background helper can ask for your limits (up to 1.66, that copy held the renewal token as well, and the sign-ins the other files above hold, except Antigravity's; the first start of 1.67 deletes it). The app keeps a copy of Claude Code's Keychain item in one of its own, so that macOS need not ask at every refresh. “Not now”, signing out and deleting your account leave the copy of Claude Code's item in place; it goes when Anthropic refuses its token, when you remove the last Claude account that uses this Mac's login in Settings › Providers (shown while your account is paired), or when you delete it in Keychain Access</td>
   <td class="good">❌ Never</td>
   <td>Sent only to that provider, for live quota (and, since v1.57, Codex's limit reset credits; since 1.63.2, your Claude plan's name: CLI Pulse asks Anthropic for your account profile and keeps only the plan's name and rate-limit tier from it, on your Mac)</td>
   </tr>
@@ -144,7 +144,7 @@
   <td>Token counts and costs are worked out on your Mac. From 1.66, if you turn on the Session Notebook, it also reads parts of each conversation (the next row)</td>
   </tr>
   <tr>
-  <td><strong>What the Session Notebook reads</strong> (Mac only, from 1.66; off until you turn it on, on the Sessions tab or in Settings › Privacy, and read only while CLI Pulse may scan this Mac): for each Claude Code and Codex session in those logs, its title, its branch, links to its pull requests, the first 120 characters of your first prompt (in Claude Code only; it names a session that has no title), the first 200 of your last prompt, the first 300 of the last answer and the first 200 of a compaction summary, how full its context is, its folder, session id and log files, what state it is in (such as working or waiting for you), and whether it runs in a terminal, in the Claude or Codex app, or as an automated run. It also reads <code>~/.codex/session_index.jsonl</code> (the names Codex gives its threads) and, in <code>~/.claude/sessions/</code>, the record Claude Code keeps for each session it runs (the process, the session id, the folder, its status and what it waits for; never the <code>.key</code> files in that folder). Text that looks like a key or a token is removed before anything is kept, as far as CLI Pulse can tell</td>
+  <td><strong>What the Session Notebook reads</strong> (Mac only, from 1.66; off until you turn it on, on the Sessions tab or in Settings › Privacy, and read only while CLI Pulse may scan this Mac): for each Claude Code and Codex session in those logs, its title, its branch, links to its pull requests, the first 120 characters of your first prompt (it names a session that has no title), the first 200 of your last prompt, the first 300 of the last answer and the first 200 of a compaction summary, how full its context is, its folder, session id and log files, what state it is in (such as working or waiting for you), and whether it runs in a terminal, in the Claude or Codex app, or as an automated run (for Codex, from what its log says about the app that started it). It also reads <code>~/.codex/session_index.jsonl</code> (the names Codex gives its threads) and, in <code>~/.claude/sessions/</code>, the record Claude Code keeps for each session it runs (the process, the session id, the folder, its status and what it waits for; never the <code>.key</code> files in that folder). Text that looks like a key or a token is removed before anything is kept, as far as CLI Pulse can tell</td>
   <td>Cached on your Mac in <code>~/Library/Caches/CLIPulse/session-digests/</code> (in the App Store build, the same folder inside its container), readable only by your macOS account. Deleted when you turn the notebook off, choose “Not now” for the local scan, or sign out</td>
   <td class="good">❌ Never</td>
   <td>Shows each session's state, progress and next step on the Sessions tab and in the notebook's window. While Hide personal information is on, no title, branch, text from a conversation, folder or note is shown, and projects are numbered</td>
@@ -153,7 +153,13 @@
   <td><strong>Your notes in the Session Notebook</strong> (from 1.66): a next step for each session, whether you pinned it or marked it done, and a note for each project; each kept under its session's key (for a Claude Code session, the name of its log folder, which is made from the session's folder, and its id; for a Codex session, its id, or its log file's path if it has none), or under the project's folder</td>
   <td><code>~/Library/Application Support/CLIPulse/notebook-v1.json</code> on your Mac (in the App Store build, inside its container), readable only by your macOS account; a file the app cannot read is kept aside next to it, not overwritten. The App Store and direct-download builds each keep their own. Kept until you choose Delete All Notes in Settings › Privacy, which deletes those copies too; turning the notebook off, “Not now” and signing out leave them. Uninstalling the App Store build deletes its container and them with it</td>
   <td class="good">❌ Never</td>
-  <td>So your notes are there when you come back. A resume command or session id you copy from a card goes to your clipboard</td>
+  <td>So your notes are there when you come back. A resume command or session id you copy from a card goes to your clipboard. So does a hand-off prompt (from 1.67), which contains the session's title, folder, branch and pull-request link, the start of your first and last prompts and of the last answer, your next step and the path of the session's log; the service you paste it into can then read that log, from which CLI Pulse removes nothing</td>
+  </tr>
+  <tr>
+  <td><strong>Notifications on your Mac</strong>, while “Desktop notifications” is on in Settings and macOS allows CLI Pulse to show them. For an alert (see <em>Alerts</em> below): how serious it is, and its title as the Alerts tab shows it, which can name a provider and how much of its limit is used, an amount spent, a project, or a program or session by the name it has there, often with its project's folder. From 1.67 also about sessions, each kind off until you turn it on: that a Claude Code session in a terminal needs your approval, asked you a question or stopped on an error, or that a Claude or Codex session CLI Pulse started needs your approval; and that a Claude Code session in a terminal finished its turn. These name the tool and the project's folder, never the session's title, a prompt, an answer or a command</td>
+  <td>Handed to macOS, which shows them, also on the lock screen if your settings in macOS allow it, and keeps them in Notification Center until they are cleared there or CLI Pulse takes them back. While it runs, it takes back one about a session when the session no longer waits, when you turn its switch off, and when you turn on Hide personal information</td>
+  <td class="good">❌ Never (what of an alert we store is in <em>Alerts</em> below)</td>
+  <td>So you see that something needs you while you work in another app. While Hide personal information is on, projects are numbered or called hidden, and an alert about a session names only its provider</td>
   </tr>
   <tr>
   <td><strong>Daily usage</strong> (per day, provider and model: input, cached and output token counts and a cost estimate; which of your Macs it came from, once that Mac is paired)</td>
@@ -168,16 +174,22 @@
   <td>So mobile clients display current quotas without running the scanner themselves</td>
   </tr>
   <tr>
-  <td><strong>AI CLI sessions running on your Mac</strong> (the program's name; the name of its project folder, never the full path; a keyed hash of that folder's path; when it started and was last active; an activity estimate based on how long it has run and its CPU use)</td>
+  <td><strong>AI CLI sessions running on your Mac</strong> (the program's name; the name of its project folder, never the full path; a keyed hash of that folder's path; when it started and was last active; an activity estimate based on how long it has run, until 1.66 also on its CPU use)</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes, while signed in and this Mac is paired</td>
   <td>So iPhone, Apple Watch and the Android app can show what is running on your Mac. The App Store build's sandbox usually hides other programs from it, and then it has none to send. The Companion CLI sends more; see its section</td>
   </tr>
   <tr>
-  <td><strong>Alerts</strong>: your Mac or a program using a lot of CPU (with that program's name, provider and folder name; CLI Pulse 1.56 and earlier also raised one for a session running a long time), budget alerts our server works out from your daily usage, and whether and when you acknowledged each one (which marks it read), whether you resolved it, and until when you snoozed it</td>
+  <td><strong>Alerts</strong>: your Mac or a program using a lot of CPU (with that program's name, provider and folder name; CLI Pulse 1.56 and earlier also raised one for a session running a long time), and whether and when you acknowledged each one (which marks it read), whether you resolved it, and until when you snoozed it. The apps also ask our server to check your budget; it currently makes no alert from that</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes, while signed in</td>
   <td>So your other devices can show them</td>
+  </tr>
+  <tr>
+  <td><strong>Notifications that a limit should be back</strong> (Mac only, from 1.67; not while “Desktop notifications” or “Session quota notifications” is off): the provider, the name of a limit that is past your highest alert threshold, and the time a minute after it resets. Not how much was used</td>
+  <td>Handed to macOS, which shows it at that time, also when CLI Pulse is not running and, if your settings allow it, on the lock screen, and keeps it in Notification Center until it is cleared. Turning those notifications or the provider off withdraws those still to come; signing out and “Not now” also withdraw those already shown. After “Not now”, a Mac synced to your account still plans them for the limits your account holds</td>
+  <td class="good">❌ Never</td>
+  <td>So you know when you can go on</td>
   </tr>
   <tr>
   <td><strong>Your alert webhook</strong>, if you add one: the address, and which alerts go to it</td>
@@ -225,7 +237,7 @@
   <td><strong>Your iPhone's notification token</strong>, only if you allow notifications while signed in</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes</td>
-  <td>Lets our server ask your iPhone, through Apple, to refresh its widgets or to look at a pending request. These pushes carry none of your data</td>
+  <td>Lets our server ask your iPhone, through Apple, to refresh its widgets or to look at a pending request. These pushes carry none of your data. From 1.67, when iOS hands the app a request to refresh its widgets, the app fetches your figures from our server, also while it is closed. iOS decides whether and when that happens</td>
   </tr>
   <tr>
   <td><strong>Your Android phone's notification token</strong>, which Google's Firebase Cloud Messaging gives the app. It is sent when Firebase hands the app a token while you are signed in and the phone is already listed in your account. Firebase usually hands over the first token when the app first starts, before you have signed in, so usually only a later replacement, if Firebase issues one while you are signed in, is sent</td>
@@ -306,10 +318,10 @@
   <td>Shown on the Codex card</td>
   </tr>
   <tr>
-  <td><strong>What CLI Pulse and Antigravity HUD tell each other</strong> (Mac app only, from 1.66; only if you run <a href="https://github.com/JasonYeYuhe/antigravity-hud">Antigravity HUD</a>, a separate app, click Connect in CLI Pulse and then Allow in Antigravity HUD). CLI Pulse gives it, each time it reads Antigravity's limits: the percentage used of each limit, when each resets, your plan's name and the time of the reading; never a sign-in, and nothing about another provider. While the Gemini card or Gemini's settings are open, and right after you connect, CLI Pulse asks it for its current session and uses only how full the context is, how many tokens a turn adds on average and when the prompt cache expires. Once CLI Pulse has read Antigravity's limits, or once the two are connected, it looks for Antigravity HUD on your Mac, at most every five minutes while it finds none</td>
-  <td>What CLI Pulse reads: in memory while the app runs, never written to disk. The token Antigravity HUD gives it: macOS Keychain on this Mac. What CLI Pulse gives: wherever Antigravity HUD keeps it on your Mac</td>
+  <td><strong>What CLI Pulse and Antigravity HUD tell each other</strong> (Mac app only, from 1.66; only if you run <a href="https://github.com/JasonYeYuhe/antigravity-hud">Antigravity HUD</a>, a separate app, click Connect in CLI Pulse and then Allow in Antigravity HUD). Up to 1.66 CLI Pulse gave it, each time it read Antigravity's limits: the percentage used of each limit, when each resets, your plan's name and the time of the reading. From 1.67 the App Store build gives it no limits, and the direct-download build gives it the same, without your plan's name, only when it has just read them because you clicked “Read Antigravity's limits”, or when you connect the two within ten minutes of that. It never gives it a sign-in, or anything about another provider. While the Gemini card or Gemini's settings are open, and right after you connect, CLI Pulse asks it for its current session and uses only how full the context is, how many tokens a turn adds on average and when the prompt cache expires. If Antigravity's command-line tool has been used on your Mac, or once the two are connected, it looks for Antigravity HUD on your Mac while they are open, at most every five minutes while it finds none</td>
+  <td>What CLI Pulse reads: in memory while the app runs, never written to disk. The token Antigravity HUD gives it: macOS Keychain on this Mac. The limits CLI Pulse gives it, or gave it up to 1.66: wherever Antigravity HUD keeps them on your Mac</td>
   <td class="good">❌ Never. Both apps talk over <code>127.0.0.1</code>, which does not leave your Mac</td>
-  <td>Antigravity HUD can show your official limits, and the Gemini card your session</td>
+  <td>The Gemini card can show your session</td>
   </tr>
   <tr>
   <td><strong>Your subscription</strong>, if you buy one in the App Store, or (Android 1.63.0 and earlier only) Google Play reports one for your Google account: the plan, that it is active, when the current period ends, which store, the App Store's product and transaction IDs or Google Play's order ID (or, if Google gives none, the start of the purchase token), and when it was last checked. To check it, the app sends our server the App Store's signed transaction and product ID, or (Android 1.63.0 and earlier; from 1.64.0 the Android app does not ask Google Play) Google Play's purchase token, product ID and the app's package name</td>
@@ -371,8 +383,9 @@
   account. Each request for totals sends the phone's current date (the day only),
   so that "today" matches your calendar; our server uses it to answer and does
   not keep it. While the app is open, the screen you are on refreshes from our
-  server every 30 to 60 seconds, and the Alerts tab asks our server, at most every
-  5 minutes, to work out budget alerts from your daily usage. Two things happen
+  server every 30 to 60 seconds, and the Alerts tab sends our server, at most
+  every 5 minutes, a request to check your budget, from which the server
+  currently makes no alert. Two things happen
   whether or not you are signed in, in Try Demo too: Sentry receives a record of
   each app session and any crash report (see <em>Crash reports</em>), and Google's
   Firebase registers the app with Google and gets it a notification token when
@@ -462,9 +475,9 @@
   <p>The Android app runs no scanner and holds no provider keys. It reads what your
   account holds and sends back the changes you make in it: settings, alert
   states, a webhook and its test, and your linked sign-in methods. It also sends
-  the record of the phone, sometimes its notification token, and requests for our
-  server to work out budget alerts. It sends its crash reports to Sentry and
-  registers with Google's Firebase for its notification token. Since 1.64.0 it
+  the record of the phone, sometimes its notification token, and requests to
+  check your budget, from which our server currently makes no alert. It sends its
+  crash reports to Sentry and registers with Google's Firebase for its notification token. Since 1.64.0 it
   does not ask Google Play about subscriptions (see <em>Third-party
   sub-processors</em>).</p>
   <h2 id="consent">When the scanning starts, and what you agree to first</h2>
@@ -536,11 +549,11 @@
   already stored on your Mac. This is the part most easily missed: "local mode"
   refers to <em>your data staying local</em>, not to the app being offline. To show live
   quota it talks to OpenAI, Anthropic and others directly.</li>
-  <li><strong>Renewing an expired provider token rewrites that CLI's own credential file</strong>
-  (for example <code>~/.codex/auth.json</code>). CLI Pulse has always done this; it is now
-  disclosed, and v1.50 also fixed a bug that made it happen far more often than
-  intended — a date-parsing error meant a check written as "renew if the token is
-  more than 8 days old" renewed it on essentially every refresh.</li>
+  <li><strong>An expired provider token.</strong> Up to 1.66, renewing one could rewrite the
+  CLI's own credential file. From 1.67 asking for your limits writes neither
+  <code>~/.codex/auth.json</code> nor <code>~/.gemini/oauth_creds.json</code>: when Codex's sign-in has
+  expired, the limits wait until Codex runs and renews it; the Gemini CLI's token
+  CLI Pulse renews with Google and keeps in memory while it runs.</li>
   <li><strong>Starting Claude Code to renew its sign-in</strong> (direct-download build, from
   1.63.2), only if you turn on Settings → Privacy → "Renew Claude Code's
   sign-in when it expires", which is off by default. When CLI Pulse finds that
@@ -573,6 +586,27 @@
   Pulse waits at least two minutes before the next. Claude Code may ask macOS
   for keychain access. Before 1.65.1 this step started Claude Code in a mode
   that never reads its sign-in, so it showed no usage and renewed nothing.</li>
+  <li><strong>Starting Antigravity's command-line tool to read its limits</strong>
+  (direct-download build, from 1.67). Only when you click “Read Antigravity's
+  limits” on the Gemini card; never on a timer, when CLI Pulse starts, or when
+  you click Refresh. CLI Pulse then starts Antigravity's own tool, <code>agy</code>, on your
+  Mac with the command that prints its limits (<code>agy usage</code>), after asking it for
+  its version. It starts it in an empty temporary folder, sends it no prompt, and
+  ends it after 20 seconds at the latest. If you quit CLI Pulse meanwhile, it
+  ends the tool before it goes, after a second by force. <strong><code>agy</code> starts as it
+  does in Terminal: the hooks and MCP servers you have set up in it start with
+  it.</strong> It uses its own sign-in, renews it when it has to, contacts Google, and
+  writes its own log and caches in <code>~/.gemini</code>; CLI Pulse sees none of that
+  sign-in. It may ask macOS for keychain access. CLI Pulse keeps, on your Mac,
+  the percentage left of each limit, when each resets, and when it last read
+  them, or failed to. While you are signed in it uploads, once for each reading,
+  the limits that have a reset time. A full limit has none and stays on your Mac,
+  because your other devices could not tell when it ends; when no limit has one,
+  CLI Pulse uploads that there are none, in place of an earlier reading. A click
+  starts nothing while your screen or your login keychain is locked (CLI Pulse
+  looks again before it asks for the limits), while Gemini is switched off in CLI
+  Pulse, or within ten minutes of the last reading unless a limit has reset
+  since.</li>
   <li><strong>macOS Keychain prompts, which macOS shows you itself</strong>: once for Claude
   Code's token; in the direct-download build, possibly once for Zed's own
   credential, if you use Zed; and, for a provider whose cookie source is
@@ -646,7 +680,8 @@
   starting a Claude session from CLI Pulse, in the Sessions tab or from a
   paired phone over your network, makes the built-in agent read
   <code>~/.claude/.credentials.json</code> to sign the session in, and, when that token
-  has expired, renew it and rewrite the file. And the app contacts services other than the AI providers' own APIs: our server
+  has expired, renew it and rewrite the file; the Companion CLI does the same
+  for a Claude session it starts (see its section). And the app contacts services other than the AI providers' own APIs: our server
   (for anonymous install statistics, and for your account if you are signed in),
   Sentry for crash reports, GitHub to check for updates, the providers' public
   status pages (unless you turn off Settings › Check provider status), and an
@@ -757,7 +792,11 @@
   posts what the session prints, with secrets redacted, its status and short
   notes about it, such as an exit code. Our server accepts these only while
   "Mac control requests from your other devices" is on for the paired account,
-  and no CLI Pulse app shows them any more.</p>
+  and no CLI Pulse app shows them any more. When it starts a Claude session it
+  reads Claude Code's sign-in, whatever you answered, to sign the session in:
+  <code>~/.claude/.credentials.json</code>, or Claude Code's Keychain item if that file holds
+  no renewal token and neither Privacy switch below is on. If the token has
+  expired or is about to, it renews it and rewrites that file.</p>
   <p><strong>Which versions follow your answer.</strong> Companion CLI 1.30.0 and earlier versions
   do not read the app's answer, its
   sign-in or its Privacy switches at all: while installed and paired they keep
@@ -786,8 +825,8 @@
   either, and the one it wrote earlier is deleted at its next cycle. The app,
   in Strict privacy mode, does not use such a cookie, including one written by
   Companion CLI 1.30.0 or earlier. Neither switch stops <code>claude /usage</code>.</li>
-  <li>It checks before each upload and before each credential write, so its cycle
-  sees a change within one cycle; before it asks our server for
+  <li>It checks before each upload and before each credential write of its cycle, so
+  it sees a change within one cycle; before it asks our server for
   remote-control or machine-control requests, about once a second; and before
   each thing it sends about a session. It has no way to be told sooner.</li>
   </ul>
@@ -1020,9 +1059,13 @@
   "Session notebook", or the invitation on the Sessions tab, turns it on. Off
   by default. Turning it off deletes what it read from your conversations;
   "Delete All Notes…" under it deletes your notes.</li>
+  <li><strong>Notifications on your Mac:</strong> Settings → "Notifications" → "Desktop
+  notifications" turns all of them off. "Session needs you" and "Session finished
+  its turn" (from 1.67) are off by default. Those about sessions in a terminal
+  also need the Session Notebook.</li>
   <li><strong>Antigravity HUD</strong> (from 1.66): Settings → Providers →
   Gemini → "Disconnect" deletes the token Antigravity HUD gave CLI Pulse. From
-  then on CLI Pulse gives it no limits and asks it for no session; it may
+  then on CLI Pulse asks it for no session and gives it no limits; it may
   still look whether Antigravity HUD is running, as the table says. Not
   letting CLI Pulse read this Mac stops all of it.</li>
   <li><strong>Disable anonymous install statistics:</strong> Settings → Privacy → "Send
