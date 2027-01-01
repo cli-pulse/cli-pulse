@@ -40,14 +40,14 @@
 <body>
 <div class="container">
   <h1>Privacy Policy</h1>
-  <p class="date">CLI Pulse &mdash; Last Updated: December 25, 2026</p>
+  <p class="date">CLI Pulse &mdash; Last Updated: January 1, 2027</p>
 
   <div class="lede">
     CLI Pulse is a developer tool for monitoring usage, quotas, and cost across AI coding providers (Claude, Codex, Gemini, OpenRouter, and others). Our privacy goal is straightforward: <strong>your provider API keys never reach our servers</strong> (CLI Pulse sends each one only to the provider it belongs to). Apart from what signing in needs, crash reports, the anonymous install statistics, a few diagnostic readings about each Mac, the record your Android phone adds to your account each time you sign in on it (with that phone's notification token if it was sent), the network details every request carries, a subscription's receipt sent to us for checking, and what sessions you run through the optional Companion CLI print (all described below), everything else CLI Pulse uploads is there to run the features you use across your devices (showing your usage and alerts, keeping your settings in step, carrying the requests you send to a Mac) or to send alerts where you asked. We also count some of what is linked to your account, in our own database, to understand how the apps are used (see <em>Analytics we do ourselves</em> under <em>Security practices</em>), and this page lists all of it, including the parts that are not numbers.
     <br><br>
     This page is the single source of truth for what we collect. If you find anything in the apps, their App Store or Google Play listings, or the GitHub README that contradicts this page, <strong>this page wins</strong> — please <a href="https://github.com/cli-pulse/cli-pulse/issues">open an issue</a>.
     <br><br>
-    It describes CLI Pulse 1.67.
+    It describes CLI Pulse 1.68.
   </div>
 
   <h2>What this covers</h2>
@@ -58,7 +58,9 @@
   it by choosing a folder in macOS's own panel. The panel opens from
   Settings › Advanced › CLI Tool Access, from “Allow access to ~/.codex” on
   the Codex card (since 1.57) and, from 1.65, from “Finish setup” and from
-  “Choose Home Folder…” under “Last cloud upload” in Settings;</li>
+  “Choose Home Folder…” under “Last cloud upload” in Settings, and, from
+  1.68, from “Choose .claude Folder…” on the Sessions tab and in
+  Settings › Notifications;</li>
   <li>the <strong>direct-download build</strong> (from our website or GitHub, and the one
   Homebrew installs), which is not sandboxed and reads the files named in
   this page directly.</li>
@@ -174,7 +176,7 @@
   <td>So mobile clients display current quotas without running the scanner themselves</td>
   </tr>
   <tr>
-  <td><strong>AI CLI sessions running on your Mac</strong> (the program's name; the name of its project folder, never the full path; a keyed hash of that folder's path; when it started and was last active; an activity estimate based on how long it has run, until 1.66 also on its CPU use)</td>
+  <td><strong>AI CLI sessions running on your Mac</strong> (the program's name (from 1.68, for a script, that of its file or package); the name of the folder it runs in (until 1.67, of a folder its command line names), never the full path; a keyed hash of the path of the project folder it is in, if there is one; when it started and was last active; an activity estimate based on how long it has run, until 1.66 also on its CPU use)</td>
   <td>Supabase, linked to your CLI Pulse account</td>
   <td class="sync">✅ Yes, while signed in and this Mac is paired</td>
   <td>So iPhone, Apple Watch and the Android app can show what is running on your Mac. The App Store build's sandbox usually hides other programs from it, and then it has none to send. The Companion CLI sends more; see its section</td>
@@ -300,10 +302,10 @@
   <td>Explicitly excluded even when Yield Score is on</td>
   </tr>
   <tr>
-  <td><strong>Quota alerts you dismiss</strong></td>
+  <td><strong>Quota alerts you dismiss</strong> and, from 1.68, the reset time last read for each limit</td>
   <td>UserDefaults on that device</td>
   <td class="good">❌ Never</td>
-  <td>Suppression list to prevent re-firing</td>
+  <td>Keeps an alert you dismissed away, from 1.68 until its limit resets, and lets it come again in the next period</td>
   </tr>
   <tr>
   <td><strong>Codex accounts seen with credits</strong> (a digest of the ChatGPT account ID, never the ID itself)</td>
@@ -528,8 +530,8 @@
   for a Codex conversation a one-way hash of its repository's address (the
   address itself is never kept: it can hold a token). Those are how the Sessions
   list can name your conversations, how Projects (the usage panel and the
-  Overview's Top Projects card) adds up usage by folder and counts a Codex
-  worktree or a clone in <code>/private/tmp</code> for the checkout it came from, and how
+  Overview's Top Projects card) adds up usage by folder and counts a Claude Code
+  worktree (from 1.68), a Codex worktree or a clone in <code>/private/tmp</code> for the checkout it came from, and how
   the usage panel's Sessions list adds up the last 30 days by session, a
   session's subagents included, named by its project folder. They stay on your
   Mac; of what the logs give, only the daily numbers in the table sync, and only
@@ -541,8 +543,10 @@
   the Session Notebook</em> rows in the table. Turning it off, “Not now” and
   signing out delete what it read; your notes stay until you delete them.</li>
   <li><strong>The programs running on your Mac.</strong> To find AI CLI sessions that are running
-  now, CLI Pulse reads the command line of each running program and looks for a
-  project marker (such as <code>.git</code>) in the folders it names. What it keeps from
+  now, CLI Pulse reads the command line of each program you run and, from 1.68,
+  the folder an AI CLI runs in, and looks for a project marker (such as <code>.git</code>)
+  in that folder and those above it (until 1.67, in the folders the command line
+  names). What it keeps from
   that, and what syncs while you are signed in, is the <em>AI CLI sessions running
   on your Mac</em> row in the table.</li>
   <li><strong>Calls to the providers you use</strong>, made with the OAuth tokens their own CLIs
@@ -669,24 +673,29 @@
   <li><strong>The Companion CLI</strong> follows the answer only from 1.31.0, the release after
   1.30.0. See its section.</li>
   <li><strong>The Sessions tab</strong> follows it too. While the built-in agent or the
-  Companion CLI is running, the direct-download build reads Claude Code's
-  settings file, <code>~/.claude/settings.json</code>, to check whether CLI Pulse's
-  approval hook is installed, and the Companion CLI, asked which sessions to
-  list there, reads the command lines of the running programs to find AI CLI
-  sessions. After "Not now" neither happens, and the tab lists only the
-  sessions CLI Pulse started (Companion CLI 1.30.0 and earlier still read the
-  running programs).</li>
+  Companion CLI is running, the Mac app reads Claude Code's settings file,
+  <code>~/.claude/settings.json</code>, to check whether CLI Pulse's approval hook is
+  installed (the App Store build only from 1.68, and only if you gave it access
+  to the whole <code>.claude</code> folder or your home folder), and the Companion CLI,
+  asked which sessions to list there, reads the command lines of the running
+  programs to find AI CLI sessions. After "Not now" neither happens, and the
+  tab lists only the sessions CLI Pulse started (Companion CLI 1.30.0 and
+  earlier still read the running programs).</li>
   <li><strong>Two things happen whatever you answered.</strong> In the direct-download build,
   starting a Claude session from CLI Pulse, in the Sessions tab or from a
   paired phone over your network, makes the built-in agent read
-  <code>~/.claude/.credentials.json</code> to sign the session in, and, when that token
-  has expired, renew it and rewrite the file; the Companion CLI does the same
-  for a Claude session it starts (see its section). And the app contacts services other than the AI providers' own APIs: our server
-  (for anonymous install statistics, and for your account if you are signed in),
-  Sentry for crash reports, GitHub to check for updates, the providers' public
-  status pages (unless you turn off Settings › Check provider status), and an
-  exchange-rate
-  service (see <em>Third-party sub-processors</em>).</li>
+  <code>~/.claude/.credentials.json</code>. From 1.68 it only reads that file: it hands the
+  sign-in to the session while it has more than an hour left, and otherwise the
+  session uses Claude Code's own sign-in. Up to 1.67 it also renewed a sign-in
+  that had expired or was about to, and rewrote the file. For the Companion CLI,
+  see its section.
+  And the app contacts services other than the AI providers' own APIs: our
+  server (for anonymous
+  install statistics, and for your account if you are signed in), Sentry for
+  crash reports, GitHub to check for updates, the providers' public status pages
+  (unless you turn off Settings › Check provider status), and an exchange-rate
+  service
+  (see <em>Third-party sub-processors</em>).</li>
   </ul>
   <h2 id="older-history">Reading more than 30 days back, and what the question used to leave out</h2>
   <p><em>(Added in v1.55. Like the section above, it corrects this page, and the
